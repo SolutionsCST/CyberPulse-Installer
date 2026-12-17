@@ -42,10 +42,20 @@ cloudflare:
 fastapi:
   namespace: internal
   replicas: 1
+  readinessProbe:
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
   startupProbe:
     periodSeconds: 5
     timeoutSeconds: 2
     failureThreshold: 720
+  livenessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 6
   corsOrigins: "http://localhost:3000,http://localhost:80"
   enableHsts: "false"
   enableApiDocs: "false"
@@ -77,6 +87,13 @@ reports:
   storage: 5Gi
 
 resources:
+  fastapi:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
   cloudflared:
     requests:
       cpu: 50m

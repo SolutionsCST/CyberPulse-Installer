@@ -126,8 +126,10 @@ spec:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 10
-            periodSeconds: 5
+            initialDelaySeconds: {{ .Values.fastapi.readinessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.fastapi.readinessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.fastapi.readinessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.fastapi.readinessProbe.failureThreshold }}
           startupProbe:
             httpGet:
               path: /health
@@ -139,8 +141,12 @@ spec:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 15
-            periodSeconds: 10
+            initialDelaySeconds: {{ .Values.fastapi.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.fastapi.livenessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.fastapi.livenessProbe.timeoutSeconds }}
+            failureThreshold: {{ .Values.fastapi.livenessProbe.failureThreshold }}
+          resources:
+            {{- toYaml .Values.resources.fastapi | nindent 12 }}
       volumes:
         - name: reports
           persistentVolumeClaim:
